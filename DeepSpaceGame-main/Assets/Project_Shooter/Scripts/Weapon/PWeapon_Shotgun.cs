@@ -8,8 +8,9 @@ namespace Shooter.Gameplay
         // Start is called before the first frame update
         void Start()
         {
-
-        }
+            Damage = 2f;   // вдвое больше пистолета
+            Range = 5f;   // максимум 10 м
+        }   
 
         // Update is called once per frame
         void Update()

@@ -91,6 +91,11 @@ namespace Shooter.Gameplay
 
             m_ShieldObject.transform.SetParent(null);
             m_WeaponPowerParticle.SetActive(false);
+            // Start with shotgun (index 1 in m_Weapons) instead of default pistol (index 0)
+            if (m_Weapons != null && m_Weapons.Length > 1)
+            {
+                SetWeapon(1);
+            }
             //Cursor.lockState = CursorLockMode.Locked;
         }
 

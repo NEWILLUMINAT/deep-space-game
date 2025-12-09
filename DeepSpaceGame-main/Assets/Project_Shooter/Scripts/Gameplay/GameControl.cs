@@ -9,6 +9,9 @@ namespace Shooter.Gameplay
     public class GameControl : MonoBehaviour
     {
         public static GameControl m_Current;
+        // Tracks if the session has already been initialized in this app run.
+        // Needed to differentiate between a scene reload after death and a cold start.
+        static bool s_SessionInitialized = false;
 
         public bool m_EnteredBossFight = false;
         public GameObject m_LevelBoss;
@@ -28,6 +31,17 @@ namespace Shooter.Gameplay
         void Awake()
         {
             m_Current = this;
+
+            // On a fresh app start we want to begin from the very start (checkpoint 0).
+            // When the player dies and the scene reloads, we keep the checkpoint progress
+            // for that session. The static flag survives scene reloads but resets when the
+            // app/editor domain reloads.
+            if (!s_SessionInitialized)
+            {
+                s_SessionInitialized = true;
+                m_MainSaveData.m_CheckpointNumber = 0;
+                PlayerPrefs.DeleteKey("m_CheckpointNumber"); // ensure persisted checkpoint is cleared
+            }
         }
         // Start is called before the first frame update
         void Start()
